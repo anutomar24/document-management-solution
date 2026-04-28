@@ -1,16 +1,22 @@
+targetScope = 'subscription'
+
+param rgName string 
+param location string 
 param serviceBusName string
 param queueName string
 
-resource serviceBus 'Microsoft.ServiceBus/namespaces@2022-10-01-preview' = {
-  name: serviceBusName
-  location: resourceGroup().location
-  sku: {
-    name: 'Basic'
-    tier: 'Basic'
-  }
+// 1. Create Resource Group
+resource rg 'Microsoft.Resources/resourceGroups@2022-09-01' = {
+  name: rgName
+  location: location
 }
 
-resource queue 'Microsoft.ServiceBus/namespaces/queues@2022-10-01-preview' = {
-  name: queueName
-  parent: serviceBus
+// 2. Deploy resources INSIDE that RG using module
+module servicebus './modules/servicebus.bicep' = {
+  name: 'deploy-servicebus'
+  scope: resourceGroup(rgName) // deployment scope is set to resource group level here
+  params: {
+    serviceBusName: serviceBusName
+    queueName: queueName
+  }
 }

@@ -7,6 +7,12 @@
     },
     "queueName": {
       "value": "dev-queue-policyapp"
+    },
+    "rgName": {
+      "value": "rg-sb-document"
+    },
+    "location": {
+      "value": "northeurope"
     }
   }
 }
