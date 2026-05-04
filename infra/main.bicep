@@ -13,8 +13,8 @@ resource rg 'Microsoft.Resources/resourceGroups@2022-09-01' = {
 
 // 2. Deploy resources INSIDE that RG using module
 module servicebus './modules/servicebus.bicep' = {
-  name: 'deploy-servicebus'
-  scope: resourceGroup(rgName) // deployment scope is set to resource group level here
+  name: 'deploy-servicebus1'
+  scope: rg // use the resource group created above ; deployment scope is set to resource group level here
   params: {
     serviceBusName: serviceBusName
     queueName: queueName
