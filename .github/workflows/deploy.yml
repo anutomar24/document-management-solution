@@ -12,6 +12,9 @@ jobs:
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
+    
+    - name: Log Progress
+      run: echo "✅ Code has been successfully checked out from the repository."
 
     - name: Login to Azure
       uses: azure/login@v2
