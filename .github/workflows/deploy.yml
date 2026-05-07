@@ -5,6 +5,10 @@ on:
     branches:
       - main   # trigger on push to main
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -14,12 +18,15 @@ jobs:
       uses: actions/checkout@v4
     
     - name: Log Progress
-      run: echo "✅ Code has been successfully checked out from the repository."
+      run: echo "✅ Code has been successfully checked out from the repository.added oidc now"
 
-    - name: Login to Azure
+    
+    - name: Azure Login using OIDC
       uses: azure/login@v2
       with:
-        creds: ${{ secrets.AZURE_CREDENTIALS }}
+        client-id: ${{ secrets.AZURE_CLIENT_ID }}
+        tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+        subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
     - name: Deploy Bicep
       run: |
