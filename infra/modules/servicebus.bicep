@@ -16,3 +16,5 @@ resource queue 'Microsoft.ServiceBus/namespaces/queues@2022-10-01-preview' = {
   name: queueName
   parent: serviceBus
 }
+
+output queueId string = queue.id
