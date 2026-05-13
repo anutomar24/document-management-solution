@@ -13,6 +13,9 @@
     },
     "location": {
       "value": "northeurope"
+    },
+    "storageAccountName": {
+      "value": "storageaccountdocument"
     }
   }
 }
