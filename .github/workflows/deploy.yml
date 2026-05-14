@@ -22,6 +22,20 @@ jobs:
         tenant-id: ${{ secrets.AZURE_TENANT_ID }}
         subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
+       # LINT - check syntax and best practices
+    - name: Run Bicep Linter
+      run: |
+        az bicep build --file infra/main.bicep
+
+    # VALIDATE - check if the deployment will succeed without actually deploying
+    - name: Validate Deployment
+      run: |
+        az deployment sub validate \
+          --location northeurope \
+          --template-file infra/main.bicep \
+          --parameters infra/parameter.json
+
+    # WHAT-IF - preview the changes that will be made
     - name: Run What-If
       run: |
         az deployment sub what-if \
@@ -51,26 +65,7 @@ jobs:
         tenant-id: ${{ secrets.AZURE_TENANT_ID }}
         subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-    # LINT - check syntax and best practices
-    - name: Run Bicep Linter
-      run: |
-        az bicep build --file infra/main.bicep
-
-    # VALIDATE - check if the deployment will succeed without actually deploying
-    - name: Validate Deployment
-      run: |
-        az deployment sub validate \
-          --location northeurope \
-          --template-file infra/main.bicep \
-          --parameters infra/parameter.json
-
-    # WHAT-IF - preview the changes that will be made
-    - name: Run What-If
-      run: |
-        az deployment sub what-if \
-          --location northeurope \
-          --template-file infra/main.bicep \
-          --parameters infra/parameter.json
+ 
 
     - name: Deploy Bicep
       run: |
